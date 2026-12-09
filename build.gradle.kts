@@ -30,6 +30,8 @@ version = "0.1.1"
 kotlin {
   val jvmTarget = jvm {
   }
+  macosArm64()
+  linuxX64()
 
   sourceSets {
     val commonMain by getting {
@@ -48,7 +50,6 @@ kotlin {
         implementation(libs.checkmark)
       }
     }
-    val nativeMain by creating
   }
 
   // Thanks to https://github.com/jmfayard/kotlin-cli-starter/blob/5201ee91122b4572d40167e7fbfae2f341ce5dfb/build.gradle.kts#L139
@@ -79,7 +80,3 @@ artifacts {
 kotlin {
   jvmToolchain(17)
 }
-
-// w: The Kotlin source set nativeMain was configured but not added to any Kotlin compilation.
-// You can add a source set to a target's compilation by connecting it with the compilation's default source set using 'dependsOn'.
-// See https://kotl.in/connecting-source-sets
